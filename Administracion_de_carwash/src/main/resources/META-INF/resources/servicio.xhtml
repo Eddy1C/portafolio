@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<h:html xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Servicios</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/themes/primeone-dark.css"/>
+    </h:head>
+    <h:body style="background-color: #F2F2F2; color: #400C0C;">
+        <div class="p-4 mx-auto" style="max-width: 1200px;">
+            <p:outputLabel value="Estoy en Servicios" styleClass="text-4xl font-bold block mb-4 text-center" style="color: #400C0C;"/>
+
+            <div class="card p-shadow-4 p-5" style="background-color: white; border-radius: 8px;">
+                <h:form id="formulario-servicios">
+                    <p:growl id="mensaje_emergente" showDetails="true"/>
+
+                    <div class="card mb-4" style="background-color: #591D1D; border-radius: 4px;">
+                        <p:menubar style="background: none; border: none;">
+                            <p:menuitem value="Regreso" icon="pi pi-fw pi-sign-out"
+                                        action="menu.xhtml?faces-redirect=true"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                            <p:menuitem value="Nuevo Servicio" icon="pi pi-fw pi-plus"
+                                        actionListener="#{servicioControllerWeb.agregarServicio}"
+                                        update=":formulario-modal:ventana-servicio"
+                                        oncomplete="PF('ventanaModalServicio').show()"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                        </p:menubar>
+                    </div>
+
+                    <div class="card p-0" style="border: 1px solid #D9BFBF; border-radius: 4px; overflow: hidden;">
+                        <p:dataTable value="#{servicioControllerWeb.servicios}" var="servicio" id="tabla-servicio"
+                                     widgetVar="tablaServicios"
+                                     rows="8" paginator="true"
+                                     emptyMessage="No se encontraron servicios.">
+                            <f:facet name="header">
+                                <h:outputText value="CarWashito - Servicios" class="font-bold block p-3" style="background-color: #A66F6F; color: #400C0C; font-size: 1.25rem;"/>
+                            </f:facet>
+
+                            <p:column headerText="CODIGO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{servicio.codigoServicio}"/>
+                            </p:column>
+
+                            <p:column headerText="NOMBRE" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{servicio.name}"/>
+                            </p:column>
+
+                            <p:column headerText="DESCRIPCIÓN" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{servicio.description}"/>
+                            </p:column>
+
+                            <p:column headerText="PRECIO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="Q #{servicio.price}">
+                                    <f:convertNumber type="currency" currencySymbol="" minFractionDigits="2" maxFractionDigits="2"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="ESTADO" style="background-color: #D9BFBF; color: #400C0C; text-align: center;">
+                                <h:outputText value="#{servicio.status}"
+                                              style="color: #{servicio.status == 'DISPONIBLE' ? '#228B22' : '#DC143C'}; font-weight: bold;"/>
+                            </p:column>
+
+                            <p:column headerText="OPCIÓN" style="width:180px; text-align: center; background-color: #D9BFBF; color: #400C0C;">
+                                <p:commandButton value="Editar" icon="pi pi-pencil" class="mr-2"
+                                                 update=":formulario-modal:ventana-servicio"
+                                                 process="@this"
+                                                 oncomplete="PF('ventanaModalServicio').show()"
+                                                 style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;">
+                                    <f:setPropertyActionListener value="#{servicio}" target="#{servicioControllerWeb.servicioSeleccionado}"/>
+                                    <p:resetInput target=":formulario-modal:ventana-servicio"/>
+                                </p:commandButton>
+                                <p:commandButton value="Eliminar" icon="pi pi-trash"
+                                                 process="@this"
+                                                 oncomplete="PF('ventanaEliminarServicio').show()"
+                                                 style="background-color: #591D1D; border-color: #591D1D; color: #F2F2F2;">
+                                    <f:setPropertyActionListener value="#{servicio}" target="#{servicioControllerWeb.servicioSeleccionado}"/>
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </h:form>
+
+                <h:form id="formulario-modal">
+                    <p:dialog header="Detalle del Servicio" showEffect="fade"
+                              modal="true" widgetVar="ventanaModalServicio" responsive="true"
+                              style="border-radius: 8px;">
+                        <p:outputPanel id="ventana-servicio" class="ui-fluid p-4" style="background-color: white;">
+                            <div class="field mb-3">
+                                <p:outputLabel for="name" style="font-weight: bold; color: #400C0C;">NOMBRE</p:outputLabel>
+                                <p:inputText id="name" value="#{servicioControllerWeb.servicioSeleccionado.name}" required="true"/>
+                            </div>
+                            <div class="field mb-3">
+                                <p:outputLabel for="description" style="font-weight: bold; color: #400C0C;">DESCRIPCIÓN</p:outputLabel>
+                                <p:inputTextarea id="description" value="#{servicioControllerWeb.servicioSeleccionado.description}" autoResize="true" required="true"/>
+                            </div>
+                            <div class="field mb-3">
+                                <p:outputLabel for="price" style="font-weight: bold; color: #400C0C;">PRECIO</p:outputLabel>
+                                <p:inputText id="price" value="#{servicioControllerWeb.servicioSeleccionado.price}" required="true"/>
+                            </div>
+                            <div class="field mb-3">
+                                <p:outputLabel for="status" style="font-weight: bold; color: #400C0C;">ESTADO</p:outputLabel>
+                                <p:selectOneMenu id="status" value="#{servicioControllerWeb.servicioSeleccionado.status}" required="true">
+                                    <f:selectItem itemLabel="Seleccione un estado" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Disponible" itemValue="DISPONIBLE"/>
+                                    <f:selectItem itemLabel="Indisponible" itemValue="INDISPONIBLE"/>
+                                </p:selectOneMenu>
+                            </div>
+                        </p:outputPanel>
+
+                        <f:facet name="footer">
+                            <div style="background-color: #D9BFBF; padding: 0.5rem 1rem; text-align: right;">
+                                <p:commandButton value="Guardar" icon="pi pi-check" class="mr-2"
+                                                 process="@this ventana-servicio"
+                                                 update=":formulario-servicios:tabla-servicio :formulario-servicios:mensaje_emergente"
+                                                 actionListener="#{servicioControllerWeb.guardarServicio}"
+                                                 oncomplete="PF('ventanaModalServicio').hide(); PF('tablaServicios').clearFilters();"
+                                                 style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"/>
+                                <p:commandButton value="Cancelar" icon="pi pi-times"
+                                                 onclick="PF('ventanaModalServicio').hide()" type="button"
+                                                 style="background-color: #A66F6F; border-color: #A66F6F; color: #400C0C;"/>
+                            </div>
+                        </f:facet>
+                    </p:dialog>
+
+                    <p:confirmDialog widgetVar="ventanaEliminarServicio" showEffect="fade"
+                                     width="300" message="¿Desea eliminar el servicio?"
+                                     header="Confirme su selección" severity="warn">
+                        <p:commandButton value="Sí" icon="pi pi-check"
+                                         process="@this"
+                                         actionListener="#{servicioControllerWeb.eliminarServicio}"
+                                         update=":formulario-servicios:tabla-servicio :formulario-servicios:mensaje_emergente"
+                                         oncomplete="PF('ventanaEliminarServicio').hide()"
+                                         style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"/>
+                        <p:commandButton value="No" icon="pi pi-times"
+                                         onclick="PF('ventanaEliminarServicio').hide()" type="button"
+                                         style="background-color: #A66F6F; border-color: #A66F6F; color: #400C0C;"/>
+                    </p:confirmDialog>
+                </h:form>
+            </div>
+        </div>
+    </h:body>
+</h:html>

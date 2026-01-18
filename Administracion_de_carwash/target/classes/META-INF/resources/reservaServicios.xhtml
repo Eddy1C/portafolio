@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<h:html xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Reservas y Servicios</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/themes/primeone-dark.css"/>
+    </h:head>
+
+    <h:body style="background-color: #F2F2F2; color: #400C0C;">
+        <div class="p-4 mx-auto" style="max-width: 1200px;">
+            <p:outputLabel value="Estoy en Reservas y Servicios"
+                           styleClass="text-4xl font-bold block mb-4 text-center"
+                           style="color: #400C0C;"/>
+
+            <div class="card p-shadow-4 p-5" style="background-color: white; border-radius: 8px;">
+                <!-- Formulario principal -->
+                <h:form id="formulario-reservaservicios">
+                    <p:growl id="mensaje_emergente" showDetail="true"/>
+
+                    <!-- Menú superior -->
+                    <div class="card mb-4" style="background-color: #591D1D; border-radius: 4px;">
+                        <p:menubar style="background: none; border: none;">
+                            <p:menuitem value="Regreso" icon="pi pi-fw pi-sign-out"
+                                        action="menu.xhtml?faces-redirect=true"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                            <p:menuitem value="Inicio" icon="pi pi-fw pi-refresh"
+                                        update="@form"
+                                        actionListener="#{reservaServicioControllerWeb.cargarDatos}"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                            <p:menuitem value="Agregar" icon="pi pi-fw pi-plus"
+                                        actionListener="#{reservaServicioControllerWeb.agregarReservaServicio}"
+                                        update=":formulario-modal:ventana-reservaservicio"
+                                        oncomplete="PF('ventanaModalReservaServicio').show()"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                        </p:menubar>
+                    </div>
+
+                    <!-- Tabla de Reservas-Servicios -->
+                    <div class="card p-0" style="border: 1px solid #D9BFBF; border-radius: 4px; overflow: hidden;">
+                        <p:dataTable value="#{reservaServicioControllerWeb.reservaServicios}"
+                                     var="association" id="tabla-reservaservicio"
+                                     widgetVar="tablaReservaServicio"
+                                     rows="10" paginator="true"
+                                     emptyMessage="No se encontraron asociaciones de Reserva-Servicio.">
+
+                            <f:facet name="header">
+                                <h:outputText value="CarWashito - Reservas de Servicios"
+                                              class="font-bold block p-3"
+                                              style="background-color: #A66F6F; color: #400C0C; font-size: 1.25rem;"/>
+                            </f:facet>
+
+                            <p:column headerText="ID ASOCIACIÓN" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{association.codigoReservaServicio}"/>
+                            </p:column>
+
+                            <p:column headerText="RESERVA" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="Reserva ##{association.reserva.codigoReserva} - Fecha: #{association.reserva.fecha}"/>
+                            </p:column>
+
+                            <p:column headerText="CLIENTE" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{association.reserva.cliente.name} #{association.reserva.cliente.lastName}"/>
+                            </p:column>
+
+                            <p:column headerText="SERVICIO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{association.servicio.name} ($#{association.servicio.price})"/>
+                            </p:column>
+
+                            <p:column headerText="OPCIÓN" style="width:180px; text-align: center; background-color: #D9BFBF; color: #400C0C;">
+                                <!-- Botón Editar -->
+                                <p:commandButton value="Editar" icon="pi pi-pencil"
+                                                 update=":formulario-modal:ventana-reservaservicio"
+                                                 oncomplete="PF('ventanaModalReservaServicio').show()"
+                                                 style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"
+                                                 actionListener="#{reservaServicioControllerWeb.editarReservaServicio(association)}"/>
+
+                                <!-- Botón Eliminar -->
+                                <p:commandButton value="Eliminar" icon="pi pi-trash"
+                                                 process="@this"
+                                                 oncomplete="PF('ventanaEliminarReservaServicio').show()"
+                                                 style="background-color: #591D1D; border-color: #591D1D; color: #F2F2F2;">
+                                    <f:setPropertyActionListener value="#{association}"
+                                                                 target="#{reservaServicioControllerWeb.reservaServicioSeleccionado}"/>
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </h:form>
+
+                <!-- Modal de Agregar / Editar -->
+                <h:form id="formulario-modal">
+                    <p:dialog header="Detalle de la Asociación Reserva-Servicio" showEffect="fade"
+                              modal="true" widgetVar="ventanaModalReservaServicio" responsive="true"
+                              style="border-radius: 8px;">
+                        <p:outputPanel id="ventana-reservaservicio" class="ui-fluid p-4" style="background-color: white;">
+
+                            <!-- Selección de Reserva -->
+                            <div class="field mb-3">
+                                <p:outputLabel for="reserva" style="font-weight: bold; color: #400C0C;">RESERVA</p:outputLabel>
+                                <p:selectOneMenu id="reserva"
+                                                 value="#{reservaServicioControllerWeb.reservaServicioSeleccionado.codigoReserva}"
+                                                 required="true"
+                                                 style="width: 100%;">
+                                    <f:selectItem itemLabel="-- Seleccione una reserva --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{reservaServicioControllerWeb.listaReservas}" var="res"
+                                                   itemLabel="Reserva ##{res.codigoReserva} - Cliente: #{res.cliente.name} #{res.cliente.lastName}"
+                                                   itemValue="#{res.codigoReserva}"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                            <!-- Selección de Servicio -->
+                            <div class="field mb-3">
+                                <p:outputLabel for="servicio" style="font-weight: bold; color: #400C0C;">SERVICIO</p:outputLabel>
+                                <p:selectOneMenu id="servicio"
+                                                 value="#{reservaServicioControllerWeb.reservaServicioSeleccionado.codigoServicio}"
+                                                 required="true"
+                                                 style="width: 100%;">
+                                    <f:selectItem itemLabel="-- Seleccione un servicio --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{reservaServicioControllerWeb.listaServicios}" var="serv"
+                                                   itemLabel="#{serv.name} ($#{serv.price})"
+                                                   itemValue="#{serv.codigoServicio}"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                        </p:outputPanel>
+
+                        <!-- Footer Modal -->
+                        <f:facet name="footer">
+                            <div style="background-color: #D9BFBF; padding: 0.5rem 1rem; text-align: right;">
+                                <p:commandButton value="Guardar" icon="pi pi-check"
+                                                 process="@this ventana-reservaservicio"
+                                                 update=":formulario-reservaservicios:tabla-reservaservicio
+                                                         :formulario-reservaservicios:mensaje_emergente"
+                                                 actionListener="#{reservaServicioControllerWeb.guardarReservaServicio}"
+                                                 oncomplete="PF('ventanaModalReservaServicio').hide(); PF('tablaReservaServicio').clearFilters();"
+                                                 style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"/>
+                                <p:commandButton value="Cancelar" icon="pi pi-times"
+                                                 onclick="PF('ventanaModalReservaServicio').hide()" type="button"
+                                                 style="background-color: #A66F6F; border-color: #A66F6F; color: #400C0C;"/>
+                            </div>
+                        </f:facet>
+                    </p:dialog>
+
+                    <!-- Confirm Dialog Eliminar -->
+                    <p:confirmDialog widgetVar="ventanaEliminarReservaServicio" showEffect="fade"
+                                     width="300" message="¿Desea eliminar esta Asociación Reserva-Servicio?"
+                                     header="Confirme su selección" severity="warn">
+                        <p:commandButton value="Sí" icon="pi pi-check"
+                                         process="@this"
+                                         actionListener="#{reservaServicioControllerWeb.eliminarReservaServicio}"
+                                         update=":formulario-reservaservicios:tabla-reservaservicio
+                                                 :formulario-reservaservicios:mensaje_emergente"
+                                         oncomplete="PF('ventanaEliminarReservaServicio').hide()"
+                                         style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"/>
+                        <p:commandButton value="No" icon="pi pi-times"
+                                         onclick="PF('ventanaEliminarReservaServicio').hide()" type="button"
+                                         style="background-color: #A66F6F; border-color: #A66F6F; color: #400C0C;"/>
+                    </p:confirmDialog>
+                </h:form>
+            </div>
+        </div>
+    </h:body>
+</h:html>

@@ -1,0 +1,65 @@
+/*
+ * Empty Stylesheet file.
+ */
+
+.mainFxmlClass {
+
+}
+
+.anchor-pane{
+    -fx-background-color: #00ffff;
+}
+.menu-item {
+    -fx-background-color: #000000;
+    
+}
+.menu-item .label {
+    -fx-text-fill: #ffffff;
+}
+
+.item{
+    -fx-background-color: #33ccff;
+}
+
+.menu-item:hover {
+    -fx-background-color: #2196F3;
+    
+}
+
+.buttonRegresar {
+    -fx-background-color: #0033cc;   
+    -fx-text-fill: white;            
+    -fx-font-weight: bold;           
+    -fx-background-radius: 8;        
+    -fx-padding: 10 20 10 20;     
+}
+.button:hover {
+    -fx-background-color: #cc0000;  
+    -fx-effect: dropshadow(gaussian, #1a1a1a, 10, 0.5, 0, 0);  
+    -fx-background-radius: 8
+}
+
+.button:pressed {
+    -fx-background-color: #1c6690;    
+    -fx-scale-x: 0.95;                 
+    -fx-scale-y: 0.95;            
+    -fx-effect: dropshadow(gaussian, #333, 15, 0.7, 0, 5);   
+    -fx-background-radius: 8
+}
+
+.button:focused {
+    -fx-border-color: #330033;         
+    -fx-border-width: 2;
+    -fx-background-radius: 8
+}
+
+.item:focused {
+    -fx-border-color: #330033;         
+    -fx-border-width: 2;
+    -fx-background-radius: 8
+}
+
+.item:hover {
+    -fx-background-color: #ff3e85;
+    
+}

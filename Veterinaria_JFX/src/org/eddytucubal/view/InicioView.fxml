@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="543.0" prefWidth="1089.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eddytucubal.controller.InicioController">
+   <children>
+      <ImageView fitHeight="543.0" fitWidth="558.0" layoutX="548.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../imagen/VeterinarioIn.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="btnAdministracion" layoutX="21.0" layoutY="91.0" mnemonicParsing="false" onAction="#clickManejadorEventos" prefHeight="164.0" prefWidth="190.0">
+         <graphic>
+            <ImageView fitHeight="134.0" fitWidth="163.0" pickOnBounds="true" preserveRatio="true" styleClass="button">
+               <image>
+                  <Image url="@../imagen/VetAdministracion_1.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button fx:id="btnRecepcion" layoutX="21.0" layoutY="324.0" mnemonicParsing="false" onAction="#clickManejadorEventos">
+         <graphic>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" styleClass="button">
+               <image>
+                  <Image url="@../imagen/VetRecepcion.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Label layoutX="248.0" layoutY="14.0" prefHeight="94.0" prefWidth="237.0" text="VETBX" textFill="WHITE">
+         <font>
+            <Font name="System Bold Italic" size="65.0" />
+         </font>
+      </Label>
+      <Label layoutX="226.0" layoutY="108.0" prefHeight="112.0" prefWidth="302.0" text="ADMINISTRACION" textFill="#e7e7e7">
+         <font>
+            <Font size="35.0" />
+         </font>
+      </Label>
+      <Label layoutX="226.0" layoutY="370.0" text="RECEPCION" textFill="WHITE">
+         <font>
+            <Font size="35.0" />
+         </font>
+      </Label>
+      <Button fx:id="btnCerrar" layoutX="39.0" layoutY="14.0" mnemonicParsing="false" onAction="#clickManejadorEventos" text="Cerrar" />
+   </children>
+   <styleClass>
+      <String fx:value="mainFxmlClass" />
+      <String fx:value="anchor-pane" />
+      <String fx:value="anchor-pane" />
+   </styleClass>
+   <stylesheets>
+      <URL value="@../resource/inicioview.css" />
+      <URL value="@../resource/inicioview.css" />
+   </stylesheets>
+</AnchorPane>

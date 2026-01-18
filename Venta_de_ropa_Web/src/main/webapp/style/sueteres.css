@@ -1,0 +1,164 @@
+:root {
+  --fondo-oscuro: #0F1A2B;         
+  --fondo-panel: #000000;      
+  --texto-primario: #FFFFFF;
+  --texto-secundario: #CCCCCC;
+  --dorado: #8C6E3F;
+  --dorado-hover: #A88C5E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body, html {
+  height: 100%;
+  background-color: var(--fondo-oscuro);
+  color: var(--texto-primario);
+  padding: 20px;
+}
+
+
+.busqueda-form {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.busqueda-form form {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.busqueda-form input[type="text"] {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--dorado);
+  background-color: var(--fondo-panel);
+  color: var(--texto-primario);
+  width: 260px;
+}
+
+.busqueda-form input[type="text"]::placeholder {
+  color: var(--texto-secundario);
+}
+
+.busqueda-form button {
+  padding: 10px 18px;
+  background-color: var(--dorado);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.busqueda-form button:hover {
+  background-color: var(--dorado-hover);
+}
+
+
+.contenido h2 {
+  color: var(--dorado);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+
+.producto {
+  background-color: var(--fondo-panel);
+  border: 1px solid var(--dorado);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: box-shadow 0.3s ease;
+}
+
+.producto:hover {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+}
+
+.producto-info-visual img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.producto-info-visual h3 {
+  color: var(--dorado);
+  margin-top: 10px;
+}
+
+.producto-info-visual p {
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+
+.talla-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.talla-selector p {
+  flex-basis: 100%;
+  margin-bottom: 5px;
+}
+
+.talla-selector input[type="radio"] {
+  display: none;
+}
+
+.talla-selector label {
+  padding: 6px 12px;
+  border: 1px solid var(--dorado);
+  border-radius: 6px;
+  color: var(--dorado);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.talla-selector input[type="radio"]:checked + label {
+  background-color: var(--dorado);
+  color: #000;
+}
+
+.talla-selector label:hover {
+  background-color: var(--dorado-hover);
+  color: #000;
+}
+
+
+.btn-comprar {
+  padding: 10px;
+  background-color: var(--dorado);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.btn-comprar:hover {
+  background-color: var(--dorado-hover);
+}
+
+.contenido p {
+  text-align: center;
+  color: var(--texto-secundario);
+}

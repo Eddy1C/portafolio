@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<h:html xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Reservas</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/themes/primeone-dark.css"/>
+    </h:head>
+
+    <h:body style="background-color: #F2F2F2; color: #400C0C;">
+        <div class="p-4 mx-auto" style="max-width: 1600px;">
+            <p:outputLabel value="Gestión de Reservas" styleClass="text-4xl font-bold block mb-4 text-center" style="color: #400C0C;"/>
+
+            <div class="card p-shadow-4 p-5" style="background-color: white; border-radius: 8px;">
+                <h:form id="formulario-reservas">
+                    <p:growl id="mensaje_emergente" showDetails="true"/>
+
+                    <div class="card mb-4" style="background-color: #591D1D; border-radius: 4px;">
+                        <p:menubar style="background: none; border: none;">
+                            <p:menuitem value="Regreso" icon="pi pi-fw pi-sign-out"
+                                        action="menu.xhtml?faces-redirect=true"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+
+                            <p:menuitem value="Inicio" icon="pi pi-fw pi-calendar"
+                                        update=":formulario-reservas:tabla-reservas"
+                                        actionListener="#{reservaControllerWeb.cargarDatos}"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+
+                            <p:menuitem value="Nueva reserva" icon="pi pi-fw pi-plus"
+                                        actionListener="#{reservaControllerWeb.agregarReserva}"
+                                        update=":formulario-modal:ventana-reserva"
+                                        oncomplete="PF('ventanaModalReserva').show()"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                        </p:menubar>
+                    </div>
+
+                    <div class="card p-0" style="border: 1px solid #D9BFBF; border-radius: 4px; overflow: hidden;">
+                        <p:dataTable value="#{reservaControllerWeb.reservas}"
+                                     var="reserva" id="tabla-reservas"
+                                     widgetVar="tablaReservas"
+                                     rows="10" paginator="true"
+                                     emptyMessage="No se encontraron reservas.">
+
+                            <f:facet name="header">
+                                <h:outputText value="CarWashito - Reservas" class="font-bold block p-3"
+                                              style="background-color: #A66F6F; color: #400C0C; font-size: 1.25rem;"/>
+                            </f:facet>
+
+                            <p:column headerText="CÓDIGO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.codigoReserva}"/>
+                            </p:column>
+
+                            <p:column headerText="CLIENTE" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.cliente.name} #{reserva.cliente.lastName}"/>
+                            </p:column>
+
+                            <p:column headerText="EMPLEADO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.empleado.name} #{reserva.empleado.lastName}"/>
+                            </p:column>
+
+                            <p:column headerText="TIPO VEHÍCULO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.precioVehiculo.tipoVehiculo}"/>
+                            </p:column>
+
+                            <p:column headerText="PRECIO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.precioVehiculo.valor}">
+                                    <f:convertNumber type="currency" currencySymbol="$"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="FECHA" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.fecha}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy" type="localDate"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="HORA" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.hora}:00"/>
+                            </p:column>
+
+                            <p:column headerText="MÉTODO PAGO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.metodoPago}"/>
+                            </p:column>
+
+                            <p:column headerText="ESTADO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.estado}"/>
+                            </p:column>
+
+                            <p:column headerText="DESCRIPCIÓN" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{reserva.descripcion}"/>
+                            </p:column>
+
+                            <p:column headerText="OPCIÓN" style="width:180px; text-align: center; background-color: #D9BFBF; color: #400C0C;">
+                                <p:commandButton value="Editar" icon="pi pi-pencil" class="mr-2"
+                                                 update=":formulario-modal:ventana-reserva"
+                                                 process="@this"
+                                                 oncomplete="PF('ventanaModalReserva').show()"
+                                                 style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;">
+                                    <f:setPropertyActionListener value="#{reserva}" target="#{reservaControllerWeb.reservaSeleccionada}"/>
+                                    <p:resetInput target=":formulario-modal:ventana-reserva"/>
+                                </p:commandButton>
+                                <p:commandButton value="Eliminar" icon="pi pi-trash"
+                                                 process="@this"
+                                                 oncomplete="PF('ventanaEliminarReserva').show()"
+                                                 style="background-color: #591D1D; border-color: #591D1D; color: #F2F2F2;">
+                                    <f:setPropertyActionListener value="#{reserva}" target="#{reservaControllerWeb.reservaSeleccionada}"/>
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </h:form>
+
+                <h:form id="formulario-modal">
+                    <p:dialog header="Detalle de la Reserva" showEffect="fade"
+                              modal="true" widgetVar="ventanaModalReserva" responsive="true"
+                              style="border-radius: 8px; width: 600px;">
+                        <p:outputPanel id="ventana-reserva" class="ui-fluid p-4" style="background-color: white;">
+
+                            <p:messages id="mensajes-modal" showDetail="true" closable="true"/>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="cliente" style="font-weight: bold; color: #400C0C;">CLIENTE</p:outputLabel>
+                                <p:selectOneMenu id="cliente"
+                                                 value="#{reservaControllerWeb.reservaSeleccionada.codigoCliente}"
+                                                 required="true"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;">
+                                    <f:selectItem itemLabel="-- Seleccione un cliente --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{reservaControllerWeb.listaClientes}"
+                                                   var="cli"
+                                                   itemLabel="#{cli.name} #{cli.lastName}"
+                                                   itemValue="#{cli.codigoCliente}"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="empleado" style="font-weight: bold; color: #400C0C;">EMPLEADO</p:outputLabel>
+                                <p:selectOneMenu id="empleado"
+                                                 value="#{reservaControllerWeb.reservaSeleccionada.codigoEmpleado}"
+                                                 required="true"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;">
+                                    <f:selectItem itemLabel="-- Seleccione un empleado --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{reservaControllerWeb.listaEmpleados}"
+                                                   var="emp"
+                                                   itemLabel="#{emp.name} #{emp.lastName}"
+                                                   itemValue="#{emp.codigo}"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="vehiculo" style="font-weight: bold; color: #400C0C;">TIPO DE VEHÍCULO</p:outputLabel>
+                                <p:selectOneMenu id="vehiculo"
+                                                 value="#{reservaControllerWeb.reservaSeleccionada.codigoVehiculo}"
+                                                 required="true"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;">
+                                    <f:selectItem itemLabel="-- Seleccione tipo de vehículo --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{reservaControllerWeb.listaPreciosVehiculos}"
+                                                   var="veh"
+                                                   itemLabel="#{veh.tipoVehiculo} - $#{veh.valor}"
+                                                   itemValue="#{veh.codigoVehiculo}"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="fecha" style="font-weight: bold; color: #400C0C;">FECHA</p:outputLabel>
+                                <p:calendar id="fecha"
+                                            value="#{reservaControllerWeb.reservaSeleccionada.fecha}"
+                                            pattern="dd/MM/yyyy" showOn="button" required="true"
+                                            mindate="#{reservaControllerWeb.reservaSeleccionada.fecha}"
+                                            style="border-color: #D9BFBF; color: #400C0C;"/>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="hora" style="font-weight: bold; color: #400C0C;">HORA (7-19)</p:outputLabel>
+                                <p:inputNumber id="hora"
+                                               value="#{reservaControllerWeb.reservaSeleccionada.hora}"
+                                               required="true"
+                                               min="7"
+                                               max="19"
+                                               decimalPlaces="0"
+                                               style="border-color: #D9BFBF; color: #400C0C;"/>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="metodoPago" style="font-weight: bold; color: #400C0C;">MÉTODO DE PAGO</p:outputLabel>
+                                <p:selectOneMenu id="metodoPago"
+                                                 value="#{reservaControllerWeb.reservaSeleccionada.metodoPago}"
+                                                 required="true"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;">
+                                    <f:selectItem itemLabel="-- Seleccione método de pago --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Efectivo" itemValue="EFECTIVO"/>
+                                    <f:selectItem itemLabel="Tarjeta" itemValue="TARJETA"/>
+                                    <f:selectItem itemLabel="Transferencia" itemValue="TRANSFERENCIA"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="estado" style="font-weight: bold; color: #400C0C;">ESTADO</p:outputLabel>
+                                <p:selectOneMenu id="estado"
+                                                 value="#{reservaControllerWeb.reservaSeleccionada.estado}"
+                                                 required="true"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;">
+                                    <f:selectItem itemLabel="-- Seleccione estado --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Completado" itemValue="COMPLETADO"/>
+                                    <f:selectItem itemLabel="En Proceso" itemValue="EN_PROCESO"/>
+                                    <f:selectItem itemLabel="Cancelado" itemValue="CANCELADO"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="descripcion" style="font-weight: bold; color: #400C0C;">DESCRIPCIÓN</p:outputLabel>
+                                <p:inputTextarea id="descripcion"
+                                                 value="#{reservaControllerWeb.reservaSeleccionada.descripcion}"
+                                                 rows="3"
+                                                 maxlength="500"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;"/>
+                            </div>
+
+                        </p:outputPanel>
+
+                        <f:facet name="footer">
+                            <p:commandButton value="Guardar" icon="pi pi-check"
+                                             actionListener="#{reservaControllerWeb.guardarReserva}"
+                                             update=":formulario-reservas:tabla-reservas :formulario-reservas:mensaje_emergente mensajes-modal"
+                                             process="@form"
+                                             style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"/>
+                            <p:commandButton value="Cancelar" icon="pi pi-times"
+                                             onclick="PF('ventanaModalReserva').hide()"
+                                             class="ui-button-secondary"
+                                             type="button"
+                                             style="background-color: #591D1D; border-color: #591D1D; color: #F2F2F2;"/>
+                        </f:facet>
+                    </p:dialog>
+
+                    <!-- Dialog para confirmar eliminación -->
+                    <p:confirmDialog widgetVar="ventanaEliminarReserva"
+                                     showEffect="fade"
+                                     width="400"
+                                     message="¿Está seguro de eliminar esta reserva?"
+                                     header="Confirmar Eliminación"
+                                     severity="alert">
+                        <p:commandButton value="Sí" icon="pi pi-check"
+                                         actionListener="#{reservaControllerWeb.eliminarReserva}"
+                                         update=":formulario-reservas:tabla-reservas :formulario-reservas:mensaje_emergente"
+                                         oncomplete="PF('ventanaEliminarReserva').hide()"
+                                         style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"/>
+                        <p:commandButton value="No" icon="pi pi-times"
+                                         onclick="PF('ventanaEliminarReserva').hide()"
+                                         type="button"
+                                         class="ui-button-secondary"
+                                         style="background-color: #591D1D; border-color: #591D1D; color: #F2F2F2;"/>
+                    </p:confirmDialog>
+                </h:form>
+            </div>
+        </div>
+    </h:body>
+</h:html>

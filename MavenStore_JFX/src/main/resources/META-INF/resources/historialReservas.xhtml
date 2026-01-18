@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Historial de Reservas</title>
+    <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/themes/primeone-dark.css"/>
+    <style type="text/css">
+        /* Estilos personalizados para los estados de la reserva (estos no existían en la vista de Clientes, pero son necesarios para la tabla) */
+        .estado-finalizada { background-color: #e6ffe6 !important; color: #008000 !important; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+        .estado-cancelada { background-color: #fce7e7 !important; color: #cc0000 !important; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+        .estado-pendiente { background-color: #fffacd !important; color: #b8860b !important; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+    </style>
+</h:head>
+
+<h:body style="background-color: #F2F2F2; color: #400C0C;">
+    <div class="p-4 mx-auto" style="max-width: 1400px;">
+        <p:outputLabel value="Historial de Reservas" styleClass="text-4xl font-bold block mb-4 text-center" style="color: #400C0C;"/>
+
+        <div class="card p-shadow-4 p-5" style="background-color: white; border-radius: 8px;">
+            <h:form id="formulario-historial">
+                <p:growl id="mensaje_emergente" showDetail="true" life="5000" />
+
+                <div class="card mb-4" style="background-color: #591D1D; border-radius: 4px;">
+                    <p:menubar style="background: none; border: none;">
+
+                        <p:menuitem value="Regreso" icon="pi pi-fw pi-sign-out"
+                                    action="menuCliente.xhtml?faces-redirect=true"
+                                    style="color: #F2F2F2; font-weight: bold;"/>
+                    </p:menubar>
+                </div>
+
+                <div class="card p-0" style="border: 1px solid #D9BFBF; border-radius: 4px; overflow: hidden;">
+                    <p:dataTable id="tabla-historial"
+                                 var="reserva"
+                                 value="#{historialReservasControllerWeb.historialReservas}"
+                                 paginator="true" rows="10"
+                                 emptyMessage="No tienes reservas registradas."
+                                 reflow="true"
+                                 widgetVar="tablaReservas"
+                                 rowStyleClass="#{reserva.estado == 'CANCELADA' ? 'estado-cancelada' :
+                                                  reserva.estado == 'FINALIZADA' ? 'estado-finalizada' : 'estado-pendiente'}">
+
+                        <f:facet name="header">
+                            <h:outputText value="CarWashito - Historial de Reservas" class="font-bold block p-3" style="background-color: #A66F6F; color: #400C0C; font-size: 1.25rem;"/>
+                        </f:facet>
+
+                        <p:column headerText="Código" sortBy="#{reserva.codigoReserva}" width="80" style="background-color: #D9BFBF; color: #400C0C; text-align: center;">
+                            <h:outputText value="#{reserva.codigoReserva}" />
+                        </p:column>
+
+                        <p:column headerText="Fecha" sortBy="#{reserva.fecha}"
+                                  filterBy="#{reserva.fecha}" style="background-color: #D9BFBF; color: #400C0C;">
+
+                            <h:outputText value="#{reserva.fecha}">
+                                <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                            </h:outputText>
+                            <h:outputText value=" - #{reserva.hora}" />
+                        </p:column>
+
+                        <p:column headerText="Empleado" sortBy="#{reserva.empleado.name}" filterBy="#{reserva.empleado.name}" style="background-color: #D9BFBF; color: #400C0C;">
+                            <h:outputText value="#{reserva.empleado.name} #{reserva.empleado.lastName}" />
+                        </p:column>
+
+                        <p:column headerText="Tipo Vehículo" sortBy="#{reserva.precioVehiculo.tipoVehiculo}" filterBy="#{reserva.precioVehiculo.tipoVehiculo}" style="background-color: #D9BFBF; color: #400C0C;">
+                            <h:outputText value="#{reserva.precioVehiculo.tipoVehiculo}" />
+                        </p:column>
+
+                        <p:column headerText="Estado" sortBy="#{reserva.estado}" filterBy="#{reserva.estado}" style="background-color: #D9BFBF; color: #400C0C; text-align: center;">
+                            <h:outputText value="#{reserva.estado}" styleClass="#{reserva.estado == 'FINALIZADA' ? 'estado-finalizada' :
+                                                                                   reserva.estado == 'CANCELADA' ? 'estado-cancelada' :
+                                                                                   'estado-pendiente'}" />
+                        </p:column>
+
+                        <p:column headerText="Método Pago" sortBy="#{reserva.metodoPago}" filterBy="#{reserva.metodoPago}" style="background-color: #D9BFBF; color: #400C0C;">
+                            <h:outputText value="#{reserva.metodoPago}" />
+                        </p:column>
+
+                        <p:column headerText="Valor" style="background-color: #D9BFBF; color: #400C0C; text-align: right;">
+                            <h:outputText value="#{reserva.precioVehiculo.valor}">
+                                <f:convertNumber type="currency" currencySymbol="$" locale="es_CO"/>
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Acción" width="70" style="background-color: #D9BFBF; color: #400C0C; text-align: center;">
+                            <p:commandButton icon="pi pi-search" title="Ver Detalles"
+                                             process="@this" update="modal-detalles"
+                                             oncomplete="PF('ventanaModalDetalles').show()"
+                                             style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;">
+                                <f:setPropertyActionListener value="#{reserva}" target="#{historialReservasControllerWeb.reservaSeleccionada}" />
+                            </p:commandButton>
+                        </p:column>
+
+                    </p:dataTable>
+                </div>
+            </h:form>
+
+            <p:dialog header="Detalles de la Reserva"
+                      widgetVar="ventanaModalDetalles"
+                      modal="true"
+                      responsive="true"
+                      id="modal-detalles"
+                      style="border-radius: 8px;">
+
+                <p:panelGrid columns="2" rendered="#{historialReservasControllerWeb.reservaSeleccionada != null}"
+                             columnClasses="ui-grid-col-4 ui-font-bold,ui-grid-col-8">
+
+                    <h:outputText value="Código de Reserva:" style="color: #400C0C;"/>
+                    <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.codigoReserva}" />
+
+                    <h:outputText value="Fecha y Hora:" style="color: #400C0C;"/>
+                    <h:panelGroup>
+                        <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.fecha}">
+                            <f:convertDateTime type="localDate" pattern="dd/MM/yyyy" />
+                        </h:outputText>
+                        <h:outputText value=" - #{historialReservasControllerWeb.reservaSeleccionada.hora}" />
+                    </h:panelGroup>
+
+                    <h:outputText value="Empleado:" style="color: #400C0C;"/>
+                    <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.empleado.name} #{historialReservasControllerWeb.reservaSeleccionada.empleado.lastName}" />
+
+                    <h:outputText value="Vehículo:" style="color: #400C0C;"/>
+                    <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.precioVehiculo.tipoVehiculo}" />
+
+                    <h:outputText value="Valor:" style="color: #400C0C;"/>
+                    <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.precioVehiculo.valor}">
+                        <f:convertNumber type="currency" currencySymbol="$" locale="es_CO"/>
+                    </h:outputText>
+
+                    <h:outputText value="Estado:" style="color: #400C0C;"/>
+                    <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.estado}" />
+
+                    <h:outputText value="Método de Pago:" style="color: #400C0C;"/>
+                    <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.metodoPago}" />
+
+                    <h:outputText value="Descripción:" style="color: #400C0C;"/>
+                    <h:outputText value="#{historialReservasControllerWeb.reservaSeleccionada.descripcion}" />
+                </p:panelGrid>
+
+                <f:facet name="footer">
+                    <div style="background-color: #D9BFBF; padding: 0.5rem 1rem; text-align: right;">
+                        <p:commandButton value="Cerrar" icon="pi pi-times"
+                                         onclick="PF('ventanaModalDetalles').hide()" type="button"
+                                         style="background-color: #A66F6F; border-color: #A66F6F; color: #400C0C;"/>
+                    </div>
+                </f:facet>
+            </p:dialog>
+        </div>
+    </div>
+</h:body>
+</html>

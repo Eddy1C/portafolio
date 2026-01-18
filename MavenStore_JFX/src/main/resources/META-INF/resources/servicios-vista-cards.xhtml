@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<h:html xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <h:head>
+        <title>Servicios Disponibles</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/themes/primeone-dark.css"/>
+        <style>
+            .service-card {
+                background: white;
+                border-radius: 8px;
+                border: 2px solid #D9BFBF;
+                padding: 20px;
+                margin: 10px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                transition: transform 0.2s, box-shadow 0.2s;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .service-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+
+            .service-badge {
+                background-color: #591D1D;
+                color: white;
+                padding: 6px 14px;
+                border-radius: 20px;
+                font-size: 0.85rem;
+                font-weight: bold;
+                display: inline-block;
+            }
+
+            .available-badge {
+                color: #228B22;
+                font-weight: bold;
+                font-size: 0.9rem;
+            }
+
+            .service-title {
+                color: #400C0C;
+                font-size: 1.5rem;
+                font-weight: bold;
+                margin: 15px 0 10px 0;
+            }
+
+            .service-description {
+                color: #591D1D;
+                font-size: 1rem;
+                line-height: 1.6;
+                margin: 10px 0;
+                flex-grow: 1;
+                min-height: 60px;
+            }
+
+            .price-section {
+                background-color: #A66F6F;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+                margin-top: auto;
+            }
+
+            .price-label {
+                color: white;
+                font-size: 0.9rem;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .price-amount {
+                color: white;
+                font-size: 2rem;
+                font-weight: bold;
+            }
+
+            .card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-bottom: 15px;
+                border-bottom: 2px solid #D9BFBF;
+                margin-bottom: 15px;
+            }
+        </style>
+    </h:head>
+    <h:body style="background-color: #F2F2F2; color: #400C0C;">
+        <div class="p-4 mx-auto" style="max-width: 1400px;">
+            <p:outputLabel value="Servicios Disponibles"
+                           styleClass="text-4xl font-bold block mb-4 text-center"
+                           style="color: #400C0C;"/>
+
+            <div class="card p-shadow-4 p-5" style="background-color: white; border-radius: 8px;">
+                <h:form id="formulario-servicios-vista">
+
+                    <div class="card mb-4" style="background-color: #591D1D; border-radius: 4px;">
+                        <p:menubar style="background: none; border: none;">
+                            <p:menuitem value="Regreso" icon="pi pi-fw pi-sign-out"
+                                        action="menuCliente.xhtml?faces-redirect=true"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                        </p:menubar>
+                    </div>
+
+                    <p:outputPanel id="grid-servicios">
+                        <div class="grid">
+                            <ui:repeat value="#{servicioVistaControllerWeb.serviciosDisponibles}" var="servicio">
+                                <div class="col-12 md:col-6 lg:col-4">
+                                    <div class="service-card">
+
+                                        <!-- Encabezado del servicio -->
+                                        <div class="card-header">
+                                            <span class="service-badge">
+                                                ##{servicio.codigoServicio}
+                                            </span>
+                                            <span class="available-badge">
+                                                <i class="pi pi-check-circle"></i> DISPONIBLE
+                                            </span>
+                                        </div>
+
+                                        <!-- Título del servicio -->
+                                        <h3 class="service-title">
+                                            #{servicio.name}
+                                        </h3>
+
+                                        <!-- Descripción -->
+                                        <p class="service-description">
+                                            #{servicio.description}
+                                        </p>
+
+                                        <!-- Sección de precio -->
+                                        <div class="price-section">
+                                            <span class="price-label">Precio</span>
+                                            <div class="price-amount">
+                                                Q <h:outputText value="#{servicio.price}">
+                                                <f:convertNumber type="currency"
+                                                                 currencySymbol=""
+                                                                 minFractionDigits="2"
+                                                                 maxFractionDigits="2"/>
+                                            </h:outputText>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </ui:repeat>
+                        </div>
+
+                        <!-- Mensaje si no hay servicios -->
+                        <h:panelGroup rendered="#{empty servicioVistaControllerWeb.serviciosDisponibles}">
+                            <div class="text-center p-5" style="background-color: #F9F3F3; border-radius: 8px; margin-top: 20px;">
+                                <i class="pi pi-info-circle" style="font-size: 3rem; color: #A66F6F;"></i>
+                                <p style="color: #400C0C; font-size: 1.2rem; margin-top: 1rem; margin-bottom: 0;">
+                                    No hay servicios disponibles en este momento.
+                                </p>
+                            </div>
+                        </h:panelGroup>
+                    </p:outputPanel>
+
+                    <!-- Información adicional -->
+                    <div class="mt-4 p-3" style="background-color: #F9F3F3; border-radius: 4px; border-left: 4px solid #591D1D;">
+                        <p style="color: #400C0C; margin: 0; font-size: 0.95rem;">
+                            <i class="pi pi-info-circle" style="margin-right: 8px;"></i>
+                            <strong>Nota:</strong> Todos los servicios mostrados están disponibles.
+                            Los datos se actualizan automáticamente cada vez que recargas la página.
+                        </p>
+                    </div>
+
+                </h:form>
+            </div>
+        </div>
+    </h:body>
+</h:html>

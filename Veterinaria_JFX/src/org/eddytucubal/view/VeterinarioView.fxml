@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="668.0" prefWidth="1549.0" stylesheets="@../resource/veterinarioview.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eddytucubal.controller.VeterinarioController">
+   <children>
+      <Label layoutX="606.0" layoutY="14.0" prefHeight="54.0" prefWidth="232.0" text="Veterinarios">
+         <font>
+            <Font name="System Bold" size="36.0" />
+         </font>
+      </Label>
+      <TableView fx:id="tablaVeterinario" layoutX="378.0" layoutY="212.0" prefHeight="424.0" prefWidth="1138.0" styleClass="tabla">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="52.800018310546875" text="ID" />
+          <TableColumn fx:id="colNombre" prefWidth="161.59994506835938" text="Nombre" />
+          <TableColumn fx:id="colApellido" prefWidth="166.40008544921875" text="Apellido" />
+            <TableColumn fx:id="colEspecialidad" prefWidth="183.199951171875" text="Especialidad" />
+            <TableColumn fx:id="colTelefono" prefWidth="126.39996337890625" text="telefono" />
+            <TableColumn fx:id="colCorreo" prefWidth="176.0001220703125" text="Correo" />
+            <TableColumn fx:id="colFechaIngreso" prefWidth="150.400146484375" text="Fecha de Ingreso " />
+            <TableColumn fx:id="colEstado" prefWidth="124.800048828125" text="Estado" />
+        </columns>
+      </TableView>
+      <Button fx:id="btnRegresar" alignment="CENTER_RIGHT" layoutX="20.0" layoutY="6.0" mnemonicParsing="false" onAction="#btnRegresarActionEvent" prefHeight="53.0" prefWidth="142.0" styleClass="buttonRegresar" text="Regresasr">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Button>
+      <ImageView fitHeight="33.0" fitWidth="85.0" layoutX="28.0" layoutY="16.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../imagen/VetRegresar.png" />
+         </image>
+      </ImageView>
+      <TextField fx:id="txtBuscar" layoutX="1320.0" layoutY="138.0" prefHeight="40.0" prefWidth="169.0" promptText="Buscar por nombre " />
+      <Button fx:id="btnBuscar" layoutX="1193.0" layoutY="134.0" mnemonicParsing="false" onAction="#btnBuscarPorNombre" prefHeight="45.0" prefWidth="127.0" text="Buscar">
+         <graphic>
+            <ImageView fitHeight="26.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagen/VetLupa.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <GridPane layoutX="28.0" layoutY="197.0" prefHeight="30.0" prefWidth="369.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button fx:id="btnNuevo" mnemonicParsing="false" onAction="#cambiarNuevoVeterinario" styleClass="buttonFunciones" text="Nuevo" />
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#cambiarEdicionVeterinario" styleClass="buttonFunciones" text="Editar" GridPane.columnIndex="1" />
+            <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#cambiarCancelarEliminar" styleClass="buttonFunciones" text="Eliminar" GridPane.columnIndex="2" />
+         </children>
+      </GridPane>
+      <GridPane layoutX="20.0" layoutY="271.0" prefHeight="160.0" prefWidth="310.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="132.199951171875" minWidth="10.0" prefWidth="92.99996948242188" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="182.60003662109375" minWidth="10.0" prefWidth="181.00003051757812" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="ID">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <Label text="NOMBRE" GridPane.rowIndex="1">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <Label text="APELLIDO" GridPane.rowIndex="2">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <Label text="ESPECIALIDAD" GridPane.rowIndex="3">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <TextField fx:id="txtId" GridPane.columnIndex="1" />
+            <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="txtApellido" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextField fx:id="txtEspecialidad" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+         </children>
+      </GridPane>
+      <GridPane layoutX="20.0" layoutY="438.0" prefHeight="149.0" prefWidth="310.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="132.199951171875" minWidth="10.0" prefWidth="125.5999755859375" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="186.59998168945313" minWidth="10.0" prefWidth="185.6000244140625" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Label text="TELEFONO">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <Label text="CORREO" GridPane.rowIndex="1">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <Label text="FECHA DE INGRESO" GridPane.rowIndex="2">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <Label text="ESTADO" GridPane.rowIndex="3">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></Label>
+            <TextField fx:id="txtTelefono" prefHeight="26.0" prefWidth="129.0" GridPane.columnIndex="1" />
+            <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="txtEstado" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <DatePicker fx:id="dpFechaIngreso" prefHeight="26.0" prefWidth="190.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
+      <Line endX="163.0" endY="-7.62939453125E-6" layoutX="690.0" layoutY="64.0" startX="-122.0" startY="-7.62939453125E-6" />
+      <Button layoutX="1361.0" layoutY="15.0" mnemonicParsing="false" onAction="#refrescarLIsta" text="Refrescar">
+         <graphic>
+            <ImageView fitHeight="32.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagen/VetRefrescar.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <GridPane layoutX="427.0" layoutY="163.0" prefHeight="30.0" prefWidth="304.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button fx:id="btnAnterior" mnemonicParsing="false" onAction="#btnAnteriorAccion" prefHeight="37.0" prefWidth="80.0" styleClass="buttonNavegacion" text="&lt;&lt;&lt;" />
+            <Button fx:id="btnSiguiente" mnemonicParsing="false" onAction="#btnSiguienteAccion" prefHeight="37.0" prefWidth="80.0" styleClass="buttonNavegacion" text="&gt;&gt;&gt;" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+   </children>
+   <styleClass>
+      <String fx:value="mainFxmlClass" />
+      <String fx:value="anchor-pane" />
+   </styleClass>
+</AnchorPane>

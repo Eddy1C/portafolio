@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Realizar Reserva</title>
+</h:head>
+
+<h:body>
+    <h:form id="formReserva">
+
+        <!-- Mensajes globales -->
+        <p:growl id="mensajes" showDetail="true" life="5000" />
+
+        <!-- FORMULARIO DE RESERVA -->
+        <p:panel header="Formulario de Reserva" rendered="#{realizarReservaControllerWeb.mostrarFormularioReserva}">
+
+            <h:panelGrid columns="2" cellpadding="5">
+
+                <!-- Fecha -->
+                <h:outputLabel for="fecha" value="Fecha:" />
+                <p:calendar id="fecha" value="#{realizarReservaControllerWeb.reservaSeleccionada.fecha}"
+                            pattern="yyyy-MM-dd" showButtonPanel="true"
+                            mindate="#{realizarReservaControllerWeb.fechaMin}"
+                            maxdate="#{realizarReservaControllerWeb.fechaMax}" />
+
+                <!-- Hora -->
+                <h:outputLabel for="hora" value="Hora (6-20):" />
+                <p:inputText id="hora" value="#{realizarReservaControllerWeb.reservaSeleccionada.hora}" />
+
+                <!-- Método de Pago -->
+                <h:outputLabel for="metodoPago" value="Método de Pago:" />
+                <p:selectOneMenu id="metodoPago" value="#{realizarReservaControllerWeb.reservaSeleccionada.metodoPago}">
+                    <f:selectItem itemLabel="Selecciona" itemValue="" />
+                    <f:selectItem itemLabel="Efectivo" itemValue="Efectivo" />
+                    <f:selectItem itemLabel="Tarjeta" itemValue="Tarjeta" />
+                    <f:selectItem itemLabel="Transferencia" itemValue="Transferencia" />
+                </p:selectOneMenu>
+
+                <!-- Vehículo -->
+                <h:outputLabel for="vehiculo" value="Vehículo:" />
+                <p:selectOneMenu id="vehiculo" value="#{realizarReservaControllerWeb.reservaSeleccionada.codigoVehiculo}">
+                    <f:selectItem itemLabel="Selecciona" itemValue="" />
+                    <f:selectItems value="#{realizarReservaControllerWeb.listaVehiculos}"
+                                   var="veh"
+                                   itemLabel="#{veh.tipoVehiculo} - Q#{veh.valor}"
+                                   itemValue="#{veh.codigoVehiculo}" />
+                </p:selectOneMenu>
+
+                <!-- Descripción -->
+                <h:outputLabel for="descripcion" value="Descripción:" />
+                <p:inputTextarea id="descripcion" value="#{realizarReservaControllerWeb.reservaSeleccionada.descripcion}"
+                                 rows="3" cols="30" />
+
+            </h:panelGrid>
+
+            <p:commandButton value="Guardar y Continuar"
+                             actionListener="#{realizarReservaControllerWeb.guardarReservaYContinuar}"
+                             update=":formReserva :mensajes"
+                             process="@form" />
+
+        </p:panel>
+
+        <!-- SELECCIÓN DE SERVICIO -->
+        <p:panel header="Seleccionar Servicio" rendered="#{realizarReservaControllerWeb.mostrarSeleccionServicio}">
+            <h:panelGrid columns="2" cellpadding="5">
+                <h:outputLabel for="servicio" value="Servicio:" />
+                <p:selectOneMenu id="servicio" value="#{realizarReservaControllerWeb.servicioSeleccionado.codigoServicio}">
+                    <f:selectItem itemLabel="Selecciona" itemValue="" />
+                    <f:selectItems value="#{realizarReservaControllerWeb.listaServicios}"
+                                   var="serv"
+                                   itemLabel="#{serv.name} - Q#{serv.price}"
+                                   itemValue="#{serv.codigoServicio}" />
+                </p:selectOneMenu>
+            </h:panelGrid>
+
+            <p:commandButton value="Completar Reserva"
+                             actionListener="#{realizarReservaControllerWeb.guardarReservaServicio}"
+                             update=":formReserva :mensajes"
+                             process="@form" />
+        </p:panel>
+
+    </h:form>
+
+</h:body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<h:html xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Inventario</title>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/primeflex.css"/>
+        <link rel="stylesheet" href="https://unpkg.com/primeflex@latest/themes/primeone-dark.css"/>
+    </h:head>
+
+    <h:body style="background-color: #F2F2F2; color: #400C0C;">
+        <div class="p-4 mx-auto" style="max-width: 1400px;">
+            <p:outputLabel value="Gestión de Inventario" styleClass="text-4xl font-bold block mb-4 text-center" style="color: #400C0C;"/>
+
+            <div class="card p-shadow-4 p-5" style="background-color: white; border-radius: 8px;">
+                <h:form id="formulario-inventarios">
+                    <p:growl id="mensaje_emergente" showDetails="true"/>
+
+                    <div class="card mb-4" style="background-color: #591D1D; border-radius: 4px;">
+                        <p:menubar style="background: none; border: none;">
+                            <p:menuitem value="Regreso" icon="pi pi-fw pi-sign-out"
+                                        action="menu.xhtml?faces-redirect=true"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+
+                            <p:menuitem value="Inicio" icon="pi pi-fw pi-box"
+                                        update=":formulario-inventarios:tabla-inventario"
+                                        actionListener="#{inventarioControllerWeb.cargarDatos}"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+
+                            <p:menuitem value="Nuevo producto" icon="pi pi-fw pi-plus"
+                                        actionListener="#{inventarioControllerWeb.agregarInventario}"
+                                        update=":formulario-modal:ventana-inventario"
+                                        oncomplete="PF('ventanaModalInventario').show()"
+                                        style="color: #F2F2F2; font-weight: bold;"/>
+                        </p:menubar>
+                    </div>
+
+                    <div class="card p-0" style="border: 1px solid #D9BFBF; border-radius: 4px; overflow: hidden;">
+                        <p:dataTable value="#{inventarioControllerWeb.inventarios}"
+                                     var="inventario" id="tabla-inventario"
+                                     widgetVar="tablaInventario"
+                                     rows="10" paginator="true"
+                                     emptyMessage="No se encontraron productos en el inventario.">
+
+                            <f:facet name="header">
+                                <h:outputText value="CarWashito - Inventario" class="font-bold block p-3"
+                                              style="background-color: #A66F6F; color: #400C0C; font-size: 1.25rem;"/>
+                            </f:facet>
+
+                            <p:column headerText="ID" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{inventario.inventoryId}"/>
+                            </p:column>
+
+                            <p:column headerText="NOMBRE" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{inventario.name}"/>
+                            </p:column>
+
+                            <p:column headerText="COSTO" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{inventario.cost}">
+                                    <f:convertNumber type="currency" currencySymbol="$"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="STOCK" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{inventario.stock}"/>
+                            </p:column>
+
+                            <p:column headerText="FECHA CADUCIDAD" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{inventario.expirationDate}">
+                                    <f:convertDateTime pattern="dd/MM/yyyy" type="localDate"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="PROVEEDOR" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{inventario.proveedor.name}"/>
+                            </p:column>
+
+                            <p:column headerText="ADMINISTRADOR" style="background-color: #D9BFBF; color: #400C0C;">
+                                <h:outputText value="#{inventario.administrador.name} #{inventario.administrador.lastName}"/>
+                            </p:column>
+
+                            <p:column headerText="OPCIÓN" style="width:180px; text-align: center; background-color: #D9BFBF; color: #400C0C;">
+                                <p:commandButton value="Editar" icon="pi pi-pencil" class="mr-2"
+                                                 update=":formulario-modal:ventana-inventario"
+                                                 process="@this"
+                                                 oncomplete="PF('ventanaModalInventario').show()"
+                                                 style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;">
+                                    <f:setPropertyActionListener value="#{inventario}" target="#{inventarioControllerWeb.inventarioSeleccionado}"/>
+                                    <p:resetInput target=":formulario-modal:ventana-inventario"/>
+                                </p:commandButton>
+                                <p:commandButton value="Eliminar" icon="pi pi-trash"
+                                                 process="@this"
+                                                 oncomplete="PF('ventanaEliminarInventario').show()"
+                                                 style="background-color: #591D1D; border-color: #591D1D; color: #F2F2F2;">
+                                    <f:setPropertyActionListener value="#{inventario}" target="#{inventarioControllerWeb.inventarioSeleccionado}"/>
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                    </div>
+                </h:form>
+
+                <h:form id="formulario-modal">
+                    <p:dialog header="Detalle del Producto" showEffect="fade"
+                              modal="true" widgetVar="ventanaModalInventario" responsive="true"
+                              style="border-radius: 8px;"
+                              onHide="console.log('Dialog closed');">
+                        <p:outputPanel id="ventana-inventario" class="ui-fluid p-4" style="background-color: white;">
+
+                            <p:messages id="mensajes-modal" showDetail="true" closable="true"/>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="nombre" style="font-weight: bold; color: #400C0C;">NOMBRE</p:outputLabel>
+                                <p:inputText id="nombre" required="true"
+                                             value="#{inventarioControllerWeb.inventarioSeleccionado.name}"
+                                             style="border-color: #D9BFBF; color: #400C0C;"/>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="costo" style="font-weight: bold; color: #400C0C;">COSTO</p:outputLabel>
+                                <p:inputNumber id="costo"
+                                               value="#{inventarioControllerWeb.inventarioSeleccionado.cost}"
+                                               decimalPlaces="2" minValue="1" symbol="$" required="true"
+                                               style="border-color: #D9BFBF; color: #400C0C;"/>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="stock" style="font-weight: bold; color: #400C0C;">STOCK</p:outputLabel>
+                                <p:inputNumber id="stock"
+                                               value="#{inventarioControllerWeb.inventarioSeleccionado.stock}"
+                                               decimalPlaces="0" minValue="1" required="true"
+                                               style="border-color: #D9BFBF; color: #400C0C;"/>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="fechaCaducidad" style="font-weight: bold; color: #400C0C;">FECHA CADUCIDAD</p:outputLabel>
+                                <p:calendar id="fechaCaducidad"
+                                            value="#{inventarioControllerWeb.inventarioSeleccionado.expirationDate}"
+                                            pattern="dd/MM/yyyy" showOn="button"
+                                            style="border-color: #D9BFBF; color: #400C0C;"/>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="proveedor" style="font-weight: bold; color: #400C0C;">PROVEEDOR</p:outputLabel>
+                                <p:selectOneMenu id="proveedor"
+                                                 value="#{inventarioControllerWeb.inventarioSeleccionado.codigoProveedor}"
+                                                 required="true"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;">
+                                    <f:selectItem itemLabel="-- Seleccione un proveedor --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{inventarioControllerWeb.listaProveedores}"
+                                                   var="prov"
+                                                   itemLabel="#{prov.name}"
+                                                   itemValue="#{prov.codigoProveedor}"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                            <div class="field mb-3">
+                                <p:outputLabel for="administrador" style="font-weight: bold; color: #400C0C;">ADMINISTRADOR</p:outputLabel>
+                                <p:selectOneMenu id="administrador"
+                                                 value="#{inventarioControllerWeb.inventarioSeleccionado.codigoAdministrador}"
+                                                 required="true"
+                                                 style="width: 100%; border-color: #D9BFBF; color: #400C0C;">
+                                    <f:selectItem itemLabel="-- Seleccione un administrador --" itemValue="#{null}" noSelectionOption="true"/>
+                                    <f:selectItems value="#{inventarioControllerWeb.listaAdministradores}"
+                                                   var="admin"
+                                                   itemLabel="#{admin.name} #{admin.lastName}"
+                                                   itemValue="#{admin.codigoAdministrador}"/>
+                                </p:selectOneMenu>
+                            </div>
+
+                        </p:outputPanel>
+
+                        <f:facet name="footer">
+                            <div style="background-color: #D9BFBF; padding: 0.5rem 1rem; text-align: right;">
+                                <p:commandButton value="Guardar" icon="pi pi-check" class="mr-2"
+                                                 process="@this ventana-inventario"
+                                                 update=":formulario-inventarios:tabla-inventario :formulario-inventarios:mensaje_emergente"
+                                                 actionListener="#{inventarioControllerWeb.guardarInventario}"
+                                                 oncomplete="PF('ventanaModalInventario').hide(); PF('tablaInventario').clearFilters();"
+                                                 style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;">
+                                    <p:resetInput target="ventana-inventario"/>
+                                </p:commandButton>
+                                <p:commandButton value="Cancelar" icon="pi pi-times"
+                                                 onclick="PF('ventanaModalInventario').hide()" type="button"
+                                                 style="background-color: #A66F6F; border-color: #A66F6F; color: #400C0C;"/>
+                            </div>
+                        </f:facet>
+                    </p:dialog>
+
+                    <p:confirmDialog widgetVar="ventanaEliminarInventario" showEffect="fade"
+                                     width="300" message="¿Desea eliminar este producto del inventario?"
+                                     header="Confirme su selección" severity="warn">
+                        <p:commandButton value="Sí" icon="pi pi-check"
+                                         process="@this"
+                                         actionListener="#{inventarioControllerWeb.eliminarInventario}"
+                                         update=":formulario-inventarios:tabla-inventario :formulario-inventarios:mensaje_emergente"
+                                         oncomplete="PF('ventanaEliminarInventario').hide()"
+                                         style="background-color: #400C0C; border-color: #400C0C; color: #F2F2F2;"/>
+                        <p:commandButton value="No" icon="pi pi-times"
+                                         onclick="PF('ventanaEliminarInventario').hide()" type="button"
+                                         style="background-color: #A66F6F; border-color: #A66F6F; color: #400C0C;"/>
+                    </p:confirmDialog>
+                </h:form>
+            </div>
+        </div>
+    </h:body>
+</h:html>

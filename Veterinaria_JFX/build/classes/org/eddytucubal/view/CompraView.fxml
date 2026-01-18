@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="670.0" prefWidth="1249.0" stylesheets="@../resource/compraview.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.eddytucubal.controller.CompraController">
+   <children>
+      <Button fx:id="btnRegresar" layoutX="51.0" layoutY="36.0" mnemonicParsing="false" onAction="#btnRegresarActionEvent" prefHeight="54.0" prefWidth="165.0" text="Regresar">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+         <graphic>
+            <ImageView fitHeight="32.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagen/VetRegresar.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <TableView fx:id="tablaCompra" layoutX="470.0" layoutY="275.0" prefHeight="372.0" prefWidth="734.0">
+        <columns>
+          <TableColumn fx:id="colIdCompra" prefWidth="88.0" text="Codigo" />
+          <TableColumn fx:id="colFechaCompra" minWidth="2.39996337890625" prefWidth="157.5999755859375" text="Fecha" />
+            <TableColumn fx:id="colTotal" prefWidth="148.79998779296875" text="Total" />
+            <TableColumn fx:id="colDetalle" prefWidth="229.60003662109375" text="Detalle" />
+            <TableColumn fx:id="colProveedor" prefWidth="113.5999755859375" text="Proveedor" />
+        </columns>
+      </TableView>
+      <GridPane layoutX="51.0" layoutY="347.0" prefHeight="226.0" prefWidth="260.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="141.0" minWidth="10.0" prefWidth="123.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="180.0" minWidth="10.0" prefWidth="160.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <TextField fx:id="txtIdCompra" GridPane.columnIndex="1" />
+            <TextField fx:id="txtTotal" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextField fx:id="txtDetalle" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <DatePicker fx:id="dpFechaCompra" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cbxProveedor" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="CODIGO" />
+            <Label text="FECHA DE COMPRA" GridPane.rowIndex="1" />
+            <Label text="TOTAL" GridPane.rowIndex="2" />
+            <Label text="DETALLE " GridPane.rowIndex="3" />
+            <Label text="PROVEEDOR" GridPane.rowIndex="4" />
+         </children>
+      </GridPane>
+      <GridPane layoutX="51.0" layoutY="282.0" prefHeight="30.0" prefWidth="330.0">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button fx:id="btnNuevo" mnemonicParsing="false" onAction="#agregarGuardar" styleClass="buttonFunciones" text="Nuevo" />
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#cambiarEdicionCompra" styleClass="buttonFunciones" text="Editar" GridPane.columnIndex="1" />
+            <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#cambiarCancelarEliminarCompra" styleClass="buttonFunciones" text="Eliminar" GridPane.columnIndex="2" />
+         </children>
+      </GridPane>
+      <DatePicker fx:id="dpBuscar" layoutX="997.0" layoutY="190.0" onAction="#buscarPorFecha" prefHeight="45.0" prefWidth="169.0" />
+      <Button fx:id="btnBuscar" layoutX="870.0" layoutY="189.0" mnemonicParsing="false" prefHeight="45.0" prefWidth="127.0" text="Buscar">
+         <graphic>
+            <ImageView fitHeight="26.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagen/VetLupa.png" />
+               </image>
+            </ImageView>
+         </graphic></Button>
+      <GridPane layoutX="486.0" layoutY="213.0" prefHeight="30.0" prefWidth="280.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button fx:id="btnSiguiente" mnemonicParsing="false" onAction="#btnSiguienteAccion" styleClass="buttonNavegacion" text="&gt;&gt;&gt;" GridPane.columnIndex="1" />
+            <Button fx:id="btnAnterior" mnemonicParsing="false" onAction="#btnAnteriorAccion" styleClass="buttonNavegacion" text="&lt;&lt;&lt;" />
+         </children>
+      </GridPane>
+      <Label layoutX="616.0" layoutY="24.0" prefHeight="54.0" prefWidth="232.0" text="Compras">
+         <font>
+            <Font name="System Bold" size="36.0" />
+         </font>
+      </Label>
+      <Line endX="104.79998779296875" endY="-7.62939453125E-6" layoutX="700.0" layoutY="74.0" startX="-122.0" startY="-7.62939453125E-6" />
+      <Button layoutX="1082.0" layoutY="25.0" mnemonicParsing="false" onAction="#refrescarLIsta" text="Refrescar">
+         <graphic>
+            <ImageView fitHeight="32.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagen/VetRefrescar.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="311.0" layoutY="533.0" mnemonicParsing="false" onAction="#irAProveedor" prefHeight="18.0" prefWidth="40.0">
+         <graphic>
+            <ImageView fitHeight="19.0" fitWidth="19.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../imagen/VetProveedor.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+   </children>
+   <styleClass>
+      <String fx:value="mainFxmlClass" />
+      <String fx:value="anchor-pane" />
+   </styleClass>
+</AnchorPane>

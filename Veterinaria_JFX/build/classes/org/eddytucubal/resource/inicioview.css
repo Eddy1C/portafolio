@@ -1,0 +1,43 @@
+/*
+ * Empty Stylesheet file.
+ */
+
+.mainFxmlClass {
+
+}
+
+.anchor-pane {
+    -fx-background-color: #ff9c60;
+}
+
+.button {
+    -fx-background-color: #1a1a1a;    
+    -fx-text-fill: white;             /* Texto blanco */
+    -fx-font-weight: bold;            /* Texto en negrita */
+    -fx-background-radius: 8;         /* Bordes redondeados */
+    -fx-padding: 10 20 10 20; 
+     -fx-font-size: 20px;              /* Tamaño de la letra */
+    -fx-graphic-text-gap: 30px;    /* Relleno (arriba, derecha, abajo, izquierda) */
+}
+
+.button:hover {
+    -fx-background-color: #cc0000;    /* Fondo azul más oscuro */
+    -fx-effect: dropshadow(gaussian, #1a1a1a, 10, 0.5, 0, 0);  /* Sombra suave */
+    -fx-background-radius: 8
+}
+
+/* Cambio de color cuando el botón está presionado (clicked) */
+.button:pressed {
+    -fx-background-color: #1c6690;    /* Fondo aún más oscuro */
+    -fx-scale-x: 0.95;                 /* Efecto de reducir el tamaño en el eje X */
+    -fx-scale-y: 0.95;                 /* Efecto de reducir el tamaño en el eje Y */
+    -fx-effect: dropshadow(gaussian, #333, 15, 0.7, 0, 5);   /* Efecto de sombra más pronunciado */
+    -fx-background-radius: 8
+}
+
+/* Estilos adicionales (por ejemplo, un borde de color o enfoque) */
+.button:focused {
+    -fx-border-color: #330033;         /* Borde amarillo cuando el botón tiene el foco */
+    -fx-border-width: 2;
+    -fx-background-radius: 8
+}
